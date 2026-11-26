@@ -139,8 +139,8 @@ section{scroll-margin-top:var(--nav-h);}
 .carousel-dot.active{background:var(--gold);transform:scaleX(1.4);}
 .carousel-thumbs{display:flex;gap:4px;margin-top:4px;overflow-x:auto;scrollbar-width:none;}
 .carousel-thumbs::-webkit-scrollbar{display:none;}
-.carousel-thumb{min-width:90px;height:60px;cursor:pointer;background:#111d20;border:2px solid transparent;display:flex;align-items:center;justify-content:center;font-size:1.1rem;opacity:0.42;transition:all 0.25s var(--ease);flex-shrink:0;overflow:hidden;}
-.carousel-thumb img{width:100%;height:100%;object-fit:cover;background:#111d20;}
+.carousel-thumb{width:90px;min-width:90px;height:60px;cursor:pointer;background:#111d20;border:2px solid transparent;display:flex;align-items:center;justify-content:center;font-size:1.1rem;opacity:0.42;transition:all 0.25s var(--ease);flex-shrink:0;overflow:hidden;}
+.carousel-thumb img{display:block;width:100%;height:100%;object-fit:cover;background:#111d20;}
 .carousel-thumb.active{border-color:var(--gold);opacity:1;}
 .carousel-thumb:hover{opacity:0.8;}
 .gallery-note{max-width:1280px;margin:1.5rem auto 0;padding:0 2.5rem;font-size:0.7rem;color:rgba(26,36,38,0.4);letter-spacing:0.05em;}
@@ -277,7 +277,7 @@ footer{background:var(--coal);border-top:1px solid rgba(255,255,255,0.04);}
   .gallery-header{padding:0 1.5rem 1.5rem;}
   .carousel-wrap{padding:0 1.5rem;}
   .gallery-note{padding:0 1.5rem;}
-  .carousel-thumb{min-width:70px;height:48px;}
+  .carousel-thumb{width:70px;min-width:70px;height:48px;}
   .footer-inner{flex-direction:column;align-items:flex-start;padding:2rem 1.5rem;}
   .footer-right{align-items:flex-start;}
   .footer-disc{padding:0 1.5rem 1.5rem;}
@@ -303,7 +303,8 @@ footer{background:var(--coal);border-top:1px solid rgba(255,255,255,0.04);}
   .gallery-header{padding:0 1.2rem 1.2rem;}
   .gallery-note{padding:0 1.2rem;}
   .carousel-btn{width:40px;height:40px;}
-  .carousel-thumb{min-width:56px;height:38px;}
+  .carousel-thumb{width:56px;min-width:56px;height:38px;}
+  .carousel-dots{display:none;}
   .schedule-actions{flex-direction:column;}
   .footer-inner{padding:1.5rem 1.2rem;}
   .footer-disc{padding:0 1.2rem 1.2rem;}
@@ -677,7 +678,7 @@ const carouselThumbsEls = document.querySelectorAll('.carousel-thumb');
 const carouselTotal = carouselSlides.length;
 
 function carouselUpdate() {
-  const slideW = document.getElementById('carouselViewport').offsetWidth;
+  const slideW = document.getElementById('carouselViewport').clientWidth;
   document.getElementById('carouselTrack').style.transform = 'translateX(-' + (carouselIdx * slideW) + 'px)';
   document.getElementById('carouselCurrent').textContent = carouselIdx + 1;
   carouselDotsEls.forEach((d,i) => d.classList.toggle('active', i===carouselIdx));
