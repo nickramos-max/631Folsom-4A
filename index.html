@@ -41,7 +41,7 @@ body{font-family:var(--font-body);color:var(--coal);background:#fff;}
 .nav-hamburger{display:none;background:none;border:none;color:#fff;font-size:1.5rem;cursor:pointer;}#top-nav.scrolled .nav-hamburger{color:var(--coal);}.nav-logo-strip{display:flex;justify-content:center;align-items:center;}.nav-logo-strip img{height:48px;width:auto;opacity:0;transition:opacity 0.35s ease;}#top-nav.scrolled .nav-logo-strip img{opacity:1;}
 
 /* HERO */
-#hero{position:relative;min-height:100vh;background:var(--teal) url('images/photo-01.jpg') center/cover no-repeat;display:flex;align-items:center;overflow:hidden;}
+#hero{position:relative;min-height:100vh;background:var(--teal) url('images/photo-04.jpg') center/cover no-repeat;display:flex;align-items:center;overflow:hidden;}
 #hero::before{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(26,36,38,0.93) 0%,rgba(26,36,38,0.5) 45%,rgba(26,36,38,0.22) 100%);z-index:1;}
 #hero::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,rgba(26,36,38,0.55) 0%,transparent 60%);z-index:1;}
 .hero-content{position:relative;z-index:10;width:100%;max-width:800px;margin:0 auto;padding:0 2.5rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;}
@@ -426,13 +426,62 @@ footer{background:var(--coal);border-top:1px solid rgba(255,255,255,0.04);}
       <div style="font-size:0.6rem;letter-spacing:0.28em;text-transform:uppercase;color:var(--gold);margin-bottom:0.6rem;font-weight:500;">Photo Gallery</div>
       <div class="gallery-title">Property Photos</div>
     </div>
-    <div class="gallery-subtitle">Professional Photography Coming Soon</div>
+    <div class="gallery-subtitle">14 Images &middot; Click to Expand</div>
   </div>
   <div class="carousel-wrap">
     <div class="carousel-viewport" id="carouselViewport">
       <div class="carousel-track" id="carouselTrack">
-        <div class="carousel-slide"><div class="carousel-placeholder" style="position:relative;color:rgba(255,255,255,0.6);font-size:0.75rem;letter-spacing:0.28em;text-transform:uppercase;">Photos Coming Soon</div></div>
+        <div class="carousel-slide" onclick="openLightbox(0)"><img src="images/photo-01.jpg" alt="631 Folsom St #4A photo 1"></div>
+        <div class="carousel-slide" onclick="openLightbox(1)"><img src="images/photo-02.jpg" alt="631 Folsom St #4A photo 2"></div>
+        <div class="carousel-slide" onclick="openLightbox(2)"><img src="images/photo-03.jpg" alt="631 Folsom St #4A photo 3"></div>
+        <div class="carousel-slide" onclick="openLightbox(3)"><img src="images/photo-04.jpg" alt="631 Folsom St #4A photo 4"></div>
+        <div class="carousel-slide" onclick="openLightbox(4)"><img src="images/photo-05.jpg" alt="631 Folsom St #4A photo 5"></div>
+        <div class="carousel-slide" onclick="openLightbox(5)"><img src="images/photo-06.jpg" alt="631 Folsom St #4A photo 6"></div>
+        <div class="carousel-slide" onclick="openLightbox(6)"><img src="images/photo-07.jpg" alt="631 Folsom St #4A photo 7"></div>
+        <div class="carousel-slide" onclick="openLightbox(7)"><img src="images/photo-08.jpg" alt="631 Folsom St #4A photo 8"></div>
+        <div class="carousel-slide" onclick="openLightbox(8)"><img src="images/photo-09.jpg" alt="631 Folsom St #4A photo 9"></div>
+        <div class="carousel-slide" onclick="openLightbox(9)"><img src="images/photo-10.jpg" alt="631 Folsom St #4A photo 10"></div>
+        <div class="carousel-slide" onclick="openLightbox(10)"><img src="images/photo-11.jpg" alt="631 Folsom St #4A photo 11"></div>
+        <div class="carousel-slide" onclick="openLightbox(11)"><img src="images/photo-12.jpg" alt="631 Folsom St #4A photo 12"></div>
+        <div class="carousel-slide" onclick="openLightbox(12)"><img src="images/photo-13.jpg" alt="631 Folsom St #4A photo 13"></div>
+        <div class="carousel-slide" onclick="openLightbox(13)"><img src="images/photo-14.jpg" alt="631 Folsom St #4A photo 14"></div>
       </div>
+      <button class="carousel-btn carousel-prev" onclick="carouselMove(-1)" aria-label="Previous">&#8249;</button>
+      <button class="carousel-btn carousel-next" onclick="carouselMove(1)" aria-label="Next">&#8250;</button>
+      <div class="carousel-counter"><span id="carouselCurrent">1</span> / <span id="carouselTotal">14</span></div>
+      <button class="expand-btn" onclick="openLightbox(carouselIdx)" title="View fullscreen">&#8599;</button>
+    </div>
+    <div class="carousel-thumbs" id="carouselThumbs">
+      <div class="carousel-thumb active" onclick="carouselGo(0)"><img src="images/photo-01.jpg" alt="631 Folsom St #4A photo 1"></div>
+      <div class="carousel-thumb" onclick="carouselGo(1)"><img src="images/photo-02.jpg" alt="631 Folsom St #4A photo 2"></div>
+      <div class="carousel-thumb" onclick="carouselGo(2)"><img src="images/photo-03.jpg" alt="631 Folsom St #4A photo 3"></div>
+      <div class="carousel-thumb" onclick="carouselGo(3)"><img src="images/photo-04.jpg" alt="631 Folsom St #4A photo 4"></div>
+      <div class="carousel-thumb" onclick="carouselGo(4)"><img src="images/photo-05.jpg" alt="631 Folsom St #4A photo 5"></div>
+      <div class="carousel-thumb" onclick="carouselGo(5)"><img src="images/photo-06.jpg" alt="631 Folsom St #4A photo 6"></div>
+      <div class="carousel-thumb" onclick="carouselGo(6)"><img src="images/photo-07.jpg" alt="631 Folsom St #4A photo 7"></div>
+      <div class="carousel-thumb" onclick="carouselGo(7)"><img src="images/photo-08.jpg" alt="631 Folsom St #4A photo 8"></div>
+      <div class="carousel-thumb" onclick="carouselGo(8)"><img src="images/photo-09.jpg" alt="631 Folsom St #4A photo 9"></div>
+      <div class="carousel-thumb" onclick="carouselGo(9)"><img src="images/photo-10.jpg" alt="631 Folsom St #4A photo 10"></div>
+      <div class="carousel-thumb" onclick="carouselGo(10)"><img src="images/photo-11.jpg" alt="631 Folsom St #4A photo 11"></div>
+      <div class="carousel-thumb" onclick="carouselGo(11)"><img src="images/photo-12.jpg" alt="631 Folsom St #4A photo 12"></div>
+      <div class="carousel-thumb" onclick="carouselGo(12)"><img src="images/photo-13.jpg" alt="631 Folsom St #4A photo 13"></div>
+      <div class="carousel-thumb" onclick="carouselGo(13)"><img src="images/photo-14.jpg" alt="631 Folsom St #4A photo 14"></div>
+    </div>
+    <div class="carousel-dots" id="carouselDots">
+      <button class="carousel-dot active" onclick="carouselGo(0)"></button>
+      <button class="carousel-dot" onclick="carouselGo(1)"></button>
+      <button class="carousel-dot" onclick="carouselGo(2)"></button>
+      <button class="carousel-dot" onclick="carouselGo(3)"></button>
+      <button class="carousel-dot" onclick="carouselGo(4)"></button>
+      <button class="carousel-dot" onclick="carouselGo(5)"></button>
+      <button class="carousel-dot" onclick="carouselGo(6)"></button>
+      <button class="carousel-dot" onclick="carouselGo(7)"></button>
+      <button class="carousel-dot" onclick="carouselGo(8)"></button>
+      <button class="carousel-dot" onclick="carouselGo(9)"></button>
+      <button class="carousel-dot" onclick="carouselGo(10)"></button>
+      <button class="carousel-dot" onclick="carouselGo(11)"></button>
+      <button class="carousel-dot" onclick="carouselGo(12)"></button>
+      <button class="carousel-dot" onclick="carouselGo(13)"></button>
     </div>
   </div>
 </section>
@@ -628,7 +677,6 @@ const carouselThumbsEls = document.querySelectorAll('.carousel-thumb');
 const carouselTotal = carouselSlides.length;
 
 function carouselUpdate() {
-  if (!carouselTotal || !document.getElementById('carouselCurrent')) return;
   const slideW = document.getElementById('carouselViewport').offsetWidth;
   document.getElementById('carouselTrack').style.transform = 'translateX(-' + (carouselIdx * slideW) + 'px)';
   document.getElementById('carouselCurrent').textContent = carouselIdx + 1;
@@ -648,6 +696,20 @@ vp.addEventListener('touchend', e => {
 });
 
 const lbSlides = [
+  {src:'images/photo-01.jpg',label:'Photo 1'},
+  {src:'images/photo-02.jpg',label:'Photo 2'},
+  {src:'images/photo-03.jpg',label:'Photo 3'},
+  {src:'images/photo-04.jpg',label:'Photo 4'},
+  {src:'images/photo-05.jpg',label:'Photo 5'},
+  {src:'images/photo-06.jpg',label:'Photo 6'},
+  {src:'images/photo-07.jpg',label:'Photo 7'},
+  {src:'images/photo-08.jpg',label:'Photo 8'},
+  {src:'images/photo-09.jpg',label:'Photo 9'},
+  {src:'images/photo-10.jpg',label:'Photo 10'},
+  {src:'images/photo-11.jpg',label:'Photo 11'},
+  {src:'images/photo-12.jpg',label:'Photo 12'},
+  {src:'images/photo-13.jpg',label:'Photo 13'},
+  {src:'images/photo-14.jpg',label:'Photo 14'},
 ];
 let lbIdx = 0;
 function openLightbox(idx) {
