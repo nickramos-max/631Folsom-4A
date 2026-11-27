@@ -427,7 +427,7 @@ footer{background:var(--coal);border-top:1px solid rgba(255,255,255,0.04);}
       <div style="font-size:0.6rem;letter-spacing:0.28em;text-transform:uppercase;color:var(--gold);margin-bottom:0.6rem;font-weight:500;">Photo Gallery</div>
       <div class="gallery-title">Property Photos</div>
     </div>
-    <div class="gallery-subtitle">14 Images &middot; Click to Expand</div>
+    <div class="gallery-subtitle">20 Images &middot; Click to Expand</div>
   </div>
   <div class="carousel-wrap">
     <div class="carousel-viewport" id="carouselViewport">
@@ -446,10 +446,16 @@ footer{background:var(--coal);border-top:1px solid rgba(255,255,255,0.04);}
         <div class="carousel-slide" onclick="openLightbox(11)"><img src="images/photo-12.jpg" alt="631 Folsom St #4A photo 12"></div>
         <div class="carousel-slide" onclick="openLightbox(12)"><img src="images/photo-13.jpg" alt="631 Folsom St #4A photo 13"></div>
         <div class="carousel-slide" onclick="openLightbox(13)"><img src="images/photo-14.jpg" alt="631 Folsom St #4A photo 14"></div>
+        <div class="carousel-slide" onclick="openLightbox(14)"><img src="images/photo-15.jpg" alt="631 Folsom St #4A photo 15"></div>
+        <div class="carousel-slide" onclick="openLightbox(15)"><img src="images/photo-16.jpg" alt="631 Folsom St #4A photo 16"></div>
+        <div class="carousel-slide" onclick="openLightbox(16)"><img src="images/photo-17.jpg" alt="631 Folsom St #4A photo 17"></div>
+        <div class="carousel-slide" onclick="openLightbox(17)"><img src="images/photo-18.jpg" alt="631 Folsom St #4A photo 18"></div>
+        <div class="carousel-slide" onclick="openLightbox(18)"><img src="images/photo-19.jpg" alt="631 Folsom St #4A photo 19"></div>
+        <div class="carousel-slide" onclick="openLightbox(19)"><img src="images/photo-20.jpg" alt="631 Folsom St #4A photo 20"></div>
       </div>
       <button class="carousel-btn carousel-prev" onclick="carouselMove(-1)" aria-label="Previous">&#8249;</button>
       <button class="carousel-btn carousel-next" onclick="carouselMove(1)" aria-label="Next">&#8250;</button>
-      <div class="carousel-counter"><span id="carouselCurrent">1</span> / <span id="carouselTotal">14</span></div>
+      <div class="carousel-counter"><span id="carouselCurrent">1</span> / <span id="carouselTotal">20</span></div>
       <button class="expand-btn" onclick="openLightbox(carouselIdx)" title="View fullscreen">&#8599;</button>
     </div>
     <div class="carousel-thumbs" id="carouselThumbs">
@@ -467,6 +473,12 @@ footer{background:var(--coal);border-top:1px solid rgba(255,255,255,0.04);}
       <div class="carousel-thumb" onclick="carouselGo(11)"><img src="images/photo-12.jpg" alt="631 Folsom St #4A photo 12"></div>
       <div class="carousel-thumb" onclick="carouselGo(12)"><img src="images/photo-13.jpg" alt="631 Folsom St #4A photo 13"></div>
       <div class="carousel-thumb" onclick="carouselGo(13)"><img src="images/photo-14.jpg" alt="631 Folsom St #4A photo 14"></div>
+      <div class="carousel-thumb" onclick="carouselGo(14)"><img src="images/photo-15.jpg" alt="631 Folsom St #4A photo 15"></div>
+      <div class="carousel-thumb" onclick="carouselGo(15)"><img src="images/photo-16.jpg" alt="631 Folsom St #4A photo 16"></div>
+      <div class="carousel-thumb" onclick="carouselGo(16)"><img src="images/photo-17.jpg" alt="631 Folsom St #4A photo 17"></div>
+      <div class="carousel-thumb" onclick="carouselGo(17)"><img src="images/photo-18.jpg" alt="631 Folsom St #4A photo 18"></div>
+      <div class="carousel-thumb" onclick="carouselGo(18)"><img src="images/photo-19.jpg" alt="631 Folsom St #4A photo 19"></div>
+      <div class="carousel-thumb" onclick="carouselGo(19)"><img src="images/photo-20.jpg" alt="631 Folsom St #4A photo 20"></div>
     </div>
     <div class="carousel-dots" id="carouselDots">
       <button class="carousel-dot active" onclick="carouselGo(0)"></button>
@@ -719,6 +731,12 @@ const lbSlides = [
   {src:'images/photo-12.jpg',label:'Photo 12'},
   {src:'images/photo-13.jpg',label:'Photo 13'},
   {src:'images/photo-14.jpg',label:'Photo 14'},
+  {src:'images/photo-15.jpg',label:'Photo 15'},
+  {src:'images/photo-16.jpg',label:'Photo 16'},
+  {src:'images/photo-17.jpg',label:'Photo 17'},
+  {src:'images/photo-18.jpg',label:'Photo 18'},
+  {src:'images/photo-19.jpg',label:'Photo 19'},
+  {src:'images/photo-20.jpg',label:'Photo 20'},
 ];
 let lbIdx = 0;
 function openLightbox(idx) {
